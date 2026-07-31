@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep's Inc — Ghostwriting for B2B Founders &amp; Executives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10162A;
+    --ink-soft:#1B2440;
+    --ink-line: rgba(237,230,212,0.14);
+    --crimson:#6B2635;
+    --crimson-deep:#4A1B26;
+    --parchment:#EDE6D4;
+    --parchment-dim:#C9BFA4;
+    --brass:#D9A93D;
+    --brass-bright:#F0CE7A;
+    --slate:#8B93A8;
+    --oxblood:#A25A5A;
+    --font-display:'Fraunces', serif;
+    --font-brand:'Cinzel', serif;
+    --font-body:'Work Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--font-body);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+  ::selection{ background:var(--brass); color:var(--ink); }
+  :focus-visible{ outline:2px solid var(--brass-bright); outline-offset:3px; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 32px; position:relative; }
+
+  /* ---------- ELEGANT LOGO / SEAL ---------- */
+  .seal{ display:inline-flex; align-items:center; filter: drop-shadow(0 0 6px rgba(217,169,61,0.25)); }
+  .seal svg{ display:block; }
+  .lockup{ display:flex; align-items:center; gap:16px; }
+  .nav-mark{ font-family:var(--font-display); font-size:1.35rem; font-weight:600; letter-spacing:0.02em; }
+  .nav-mark em{ color:var(--brass-bright); font-style:normal; font-family:var(--font-brand); font-weight:500; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(16,22,42,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--ink-line);
+  }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; }
+  .nav-cta{
+    font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.04em;
+    text-decoration:none; border:1px solid var(--brass); color:var(--brass-bright);
+    padding:10px 18px; border-radius:2px; font-weight:500;
+    transition:background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{ background:var(--brass); color:var(--ink); }
+
+  /* ---------- DIVIDER ---------- */
+  .mark-divider{ display:flex; align-items:center; gap:14px; max-width:1100px; margin:0 auto; padding:0 32px; color:var(--oxblood); }
+  .mark-divider .line{ flex:1; height:1px; background:var(--ink-line); }
+  .mark-divider .glyph{ font-family:var(--font-mono); font-size:0.85rem; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:100px 0 92px; position:relative; overflow:hidden; }
+  .hero-seal-bg{
+    position:absolute; right:-100px; top:-80px; opacity:0.05; pointer-events:none;
+    transform:rotate(12deg);
+  }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:0.8rem; letter-spacing:0.1em;
+    color:var(--brass); text-transform:uppercase; margin-bottom:36px; max-width:520px;
+  }
+  .transform{ position:relative; margin-bottom:44px; }
+  .raw-line{
+    font-family:var(--font-mono); font-size:clamp(0.85rem, 1.6vw, 1rem);
+    color:var(--slate); max-width:660px; line-height:1.9;
+    transform:rotate(-0.6deg); opacity:0; animation:fadeUp .9s ease forwards;
+  }
+  .raw-line .cut{ text-decoration:line-through; text-decoration-color:var(--oxblood); opacity:0.5; }
+  .raw-line .arrow{ display:block; margin-top:18px; color:var(--oxblood); font-size:1.1rem; }
+  .headline{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(2.6rem, 7.2vw, 5.1rem);
+    line-height:1.06; letter-spacing:-0.02em; max-width:920px; color:var(--parchment);
+    opacity:0; animation:revealHeadline 1s ease forwards; animation-delay:1s;
+  }
+  .headline em{ font-style:italic; color:var(--brass-bright); }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px) rotate(-0.6deg); } to{ opacity:1; transform:translateY(0) rotate(-0.6deg); } }
+  @keyframes revealHeadline{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+  .sub{
+    font-size:1.1rem; color:var(--parchment-dim); max-width:580px; margin-top:28px; font-weight:300;
+    opacity:0; animation:fadeUp 1s ease forwards; animation-delay:1.45s;
+  }
+  .hero-actions{
+    margin-top:40px; display:flex; align-items:center; gap:26px; flex-wrap:wrap;
+    opacity:0; animation:fadeUp 1s ease forwards; animation-delay:1.7s;
+  }
+  .btn-primary{
+    font-family:var(--font-mono); font-size:0.88rem; letter-spacing:0.03em; text-decoration:none;
+    background:var(--brass); color:var(--ink); padding:16px 30px; border-radius:2px; font-weight:600;
+    transition:background .2s ease, transform .2s ease; display:inline-block;
+  }
+  .btn-primary:hover{ background:var(--brass-bright); transform:translateY(-2px); }
+  .hero-note{ font-size:0.85rem; color:var(--slate); }
+  @media (prefers-reduced-motion: reduce){ .raw-line, .headline, .sub, .hero-actions{ animation:none; opacity:1; } }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:88px 0; }
+  .section-head{ max-width:680px; margin-bottom:52px; }
+  .section-eyebrow{ font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--oxblood); margin-bottom:16px; }
+  .section-title{ font-family:var(--font-display); font-size:clamp(1.9rem, 4vw, 2.7rem); font-weight:700; line-height:1.18; color:var(--parchment); letter-spacing:-0.01em; }
+  .section-body{ color:var(--parchment-dim); font-size:1.02rem; max-width:560px; margin-top:20px; }
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; } }
+
+  /* ---------- PROBLEM ---------- */
+  .problem-line{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(1.4rem, 2.8vw, 1.9rem); color:var(--brass-bright); max-width:700px; line-height:1.5; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:var(--ink-soft); }
+  .service-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--ink-line); border:1px solid var(--ink-line); }
+  .service{ background:var(--ink-soft); padding:42px 38px; }
+  .service-letter{ font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--brass); display:block; margin-bottom:14px; line-height:1; }
+  .service-name{ font-family:var(--font-display); font-size:1.4rem; font-weight:600; margin-bottom:12px; }
+  .service-desc{ color:var(--parchment-dim); font-size:0.97rem; }
+  @media (max-width:680px){ .service-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; margin-top:8px; }
+  .step{ border-top:2px solid var(--brass); padding-top:22px; }
+  .step-mark{ font-family:var(--font-mono); color:var(--oxblood); font-size:0.85rem; }
+  .step-name{ font-family:var(--font-display); font-size:1.3rem; font-weight:600; margin:10px 0 10px; }
+  .step-desc{ color:var(--parchment-dim); font-size:0.95rem; }
+  @media (max-width:760px){ .steps{ grid-template-columns:1fr; } }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--ink-soft); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  .about-quote{ font-family:var(--font-mono); font-size:0.94rem; color:var(--slate); border-left:2px solid var(--oxblood); padding-left:20px; line-height:1.85; }
+  .about-body p{ color:var(--parchment-dim); margin-bottom:16px; font-size:1rem; }
+  .about-body strong{ color:var(--parchment); font-weight:600; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- RANGE ---------- */
+  .range-tags{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .tag{
+    font-family:var(--font-mono); font-size:0.85rem; letter-spacing:0.02em;
+    border:1.5px solid var(--brass); color:var(--brass-bright);
+    padding:10px 18px; border-radius:999px;
+  }
+  .range-support{ margin-top:26px; color:var(--parchment-dim); max-width:620px; font-size:0.98rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ background:var(--crimson); text-align:left; position:relative; overflow:hidden; }
+  .contact::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 85% 20%, var(--crimson-deep), transparent 60%);
+    pointer-events:none;
+  }
+  .contact-title{
+    font-family:var(--font-display); font-size:clamp(2rem, 4.6vw, 3.1rem); font-weight:700;
+    max-width:680px; line-height:1.15; color:var(--parchment); position:relative;
+  }
+  .contact-methods{ display:flex; flex-wrap:wrap; gap:40px; margin-top:34px; position:relative; }
+  .contact-method-label{ font-family:var(--font-mono); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--parchment-dim); margin-bottom:8px; }
+  .contact-link{
+    font-family:var(--font-mono); font-size:clamp(1.05rem, 2.2vw, 1.3rem);
+    color:var(--brass-bright); text-decoration:none; border-bottom:1px solid var(--brass);
+    padding-bottom:4px; display:inline-block;
+  }
+  .contact-link:hover{ color:var(--parchment); border-color:var(--parchment); }
+  .contact-note{ margin-top:34px; font-size:0.9rem; color:var(--parchment-dim); max-width:500px; position:relative; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top:1px solid var(--ink-line); padding:32px 0; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-family:var(--font-mono); font-size:0.78rem; color:var(--slate); }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <div class="lockup">
+        <!-- SEXY & ELEGANT MONOGRAM SEAL LOGO -->
+        <span class="seal">
+          <svg width="42" height="42" viewBox="0 0 100 100" aria-label="Deep's Inc Monogram Seal">
+            <defs>
+              <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F0CE7A" />
+                <stop offset="50%" stop-color="#D9A93D" />
+                <stop offset="100%" stop-color="#997020" />
+              </linearGradient>
+            </defs>
+            <!-- Outer Fine Ring -->
+            <circle cx="50" cy="50" r="46" fill="none" stroke="url(#brassGrad)" stroke-width="1.2" opacity="0.8" />
+            <!-- Inner Dotted/Dashed Ring -->
+            <circle cx="50" cy="50" r="41" fill="none" stroke="#D9A93D" stroke-width="1" stroke-dasharray="2,3" opacity="0.6" />
+            <!-- Geometric Cardinal Accents -->
+            <polygon points="50,1 53,6 47,6" fill="url(#brassGrad)" />
+            <polygon points="50,99 53,94 47,94" fill="url(#brassGrad)" />
+            <polygon points="1,50 6,47 6,53" fill="url(#brassGrad)" />
+            <polygon points="99,50 94,47 94,53" fill="url(#brassGrad)" />
+            <!-- Interlocking DS Monogram -->
+            <!-- D Stem & Curve -->
+            <path d="M 33 28 L 33 72 M 33 28 L 52 28 C 68 28, 68 72, 33 72" fill="none" stroke="url(#brassGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- S Serpent Curve Interlocked -->
+            <path d="M 60 36 C 50 25, 34 38, 48 50 C 62 62, 46 75, 36 64" fill="none" stroke="#EDE6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div class="nav-mark">Deep's <em>Inc.</em></div>
+      </div>
+      <a class="nav-cta" href="mailto:d.pak7747@gmail.com?subject=Let's%20talk%20ghostwriting">Start a conversation</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <!-- HERO BACKGROUND WATERMARK LOGO -->
+      <span class="hero-seal-bg">
+        <svg width="480" height="480" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#D9A93D" stroke-width="0.8" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#D9A93D" stroke-width="0.5" stroke-dasharray="2,3" />
+          <path d="M 33 28 L 33 72 M 33 28 L 52 28 C 68 28, 68 72, 33 72" fill="none" stroke="#D9A93D" stroke-width="2.5" />
+          <path d="M 60 36 C 50 25, 34 38, 48 50 C 62 62, 46 75, 36 64" fill="none" stroke="#D9A93D" stroke-width="2" />
+        </svg>
+      </span>
+
+      <div class="eyebrow">Ghostwriting for B2B founders &amp; executives — SaaS included, not required</div>
+
+      <div class="transform">
+        <p class="raw-line">
+          "so — the thing is — <span class="cut">okay hold on that's not it either</span> — let me just say this properly: most founders already know exactly what they want to say. they just don't have forty-five uninterrupted minutes to say it right."
+          <span class="arrow">↓ becomes ↓</span>
+        </p>
+        <h1 class="headline">You already know what to say. I make sure it <em>reads</em> that way.</h1>
+      </div>
+
+      <p class="sub">Political messaging, philosophical essays, geopolitical analysis, company narratives, the quietly psychological stuff underneath a founder's pitch — the register changes, the process doesn't: talk, structure, write, refine.</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:d.pak7747@gmail.com?subject=Let's%20talk%20ghostwriting">Start a conversation →</a>
+        <span class="hero-note">Usually a 10-minute call to start.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mark-divider"><span class="glyph">§</span><div class="line"></div></div>
+
+  <section class="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">The actual problem</div>
+        <h2 class="section-title">You're not a bad writer. You're just out of hours.</h2>
+      </div>
+      <p class="problem-line reveal">Most founders I talk to don't need a better vocabulary. They need the forty-five uninterrupted minutes it takes to turn an instinct into a structured piece of writing — and that's the one thing a growing company never gives back.</p>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">What I take off your plate</div>
+        <h2 class="section-title">Four ways to get your thinking into writing</h2>
+        <p class="section-body">Most of the founders I work with build B2B SaaS. The rest build everything else — services firms, D2C, funds, agencies. If you run a company and need to sound like yourself in writing, that's the whole brief. Nobody in B2B is out of scope.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="service-grid reveal">
+        <div class="service">
+          <span class="service-letter">A</span>
+          <div class="service-name">LinkedIn Ghostwriting</div>
+          <p class="service-desc">Weekly posts, written in your cadence, sourced from a short call or a voice note — not a content calendar full of guesses.</p>
+        </div>
+        <div class="service">
+          <span class="service-letter">B</span>
+          <div class="service-name">Essays &amp; Long-Form Articles</div>
+          <p class="service-desc">The 1,500-word piece that actually needed writing. Researched and anchored, not templated filler stretched to hit a word count.</p>
+        </div>
+        <div class="service">
+          <span class="service-letter">C</span>
+          <div class="service-name">Messaging &amp; Narrative Consultancy</div>
+          <p class="service-desc">How your company, campaign, or cause explains itself under pressure and in public — the line that has to hold up when it's quoted back to you.</p>
+        </div>
+        <div class="service">
+          <span class="service-letter">D</span>
+          <div class="service-name">Signature Stories</div>
+          <p class="service-desc">The founding story, the pivot, the almost-failure. Told properly once, so you can stop re-telling it badly at every dinner and pitch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mark-divider"><span class="glyph">§</span><div class="line"></div></div>
+
+  <section class="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">How it works</div>
+        <h2 class="section-title">Three steps. No content calendar required.</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step-mark">01 — Talk</span>
+          <div class="step-name">However you actually think</div>
+          <p class="step-desc">A call, a voice note, a rambling Slack message forwarded at midnight. I'm not precious about the format the raw material arrives in.</p>
+        </div>
+        <div class="step">
+          <span class="step-mark">02 — Draft</span>
+          <div class="step-name">Structured, in your cadence</div>
+          <p class="step-desc">I anchor the argument, cut what doesn't earn its place, and write it the way you'd say it on your best day — not mine.</p>
+        </div>
+        <div class="step">
+          <span class="step-mark">03 — Refine</span>
+          <div class="step-name">One round, then it's yours</div>
+          <p class="step-desc">A single edit pass to true it up. Then you publish it, own it, and never have to credit a ghost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="section-eyebrow">Who's writing</div>
+          <p class="about-quote">"not what happened — what was actually happening, underneath, the whole time."</p>
+        </div>
+        <div class="about-body reveal">
+          <p>I'm <strong>Deepak</strong> — an independent writer before I'm a ghostwriter. Investigative pieces on Youth Ki Awaaz, essays on Substack, and a LinkedIn practice that went from a standing start to over 40,000 impressions in five weeks, entirely on writing, no growth hacks.</p>
+          <p>A debut novel and a book of philosophy are underway in parallel. Deep's Inc is the same instinct — find the real structure inside a messy draft — pointed at your story instead of mine.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:64px;">
+        <div class="section-eyebrow">The range</div>
+        <h3 class="section-title" style="font-size:clamp(1.5rem,3vw,2rem);">The subject changes. The instinct doesn't.</h3>
+        <div class="range-tags">
+          <span class="tag">Political</span>
+          <span class="tag">Philosophical</span>
+          <span class="tag">Geopolitical</span>
+          <span class="tag">Spiritual</span>
+          <span class="tag">Psychological</span>
+        </div>
+        <p class="range-support">Company messaging, campaign narratives, personal essays on ambition and identity, investigative pieces built on real cases — different registers, the same underlying discipline: find the actual structure, then write it precisely.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="contact-title">Your story's still sitting in your Notes app. Let's get it out.</h2>
+        <div class="contact-methods">
+          <div>
+            <div class="contact-method-label">Email</div>
+            <a class="contact-link" href="mailto:d.pak7747@gmail.com?subject=Let's%20talk%20ghostwriting">d.pak7747@gmail.com</a>
+          </div>
+          <div>
+            <div class="contact-method-label">Call / WhatsApp</div>
+            <a class="contact-link" href="tel:+918757557747">+91 87575 57747</a>
+          </div>
+        </div>
+        <p class="contact-note">The full site — samples, process, a proper booking flow — launches October 23rd. Until then, an email or a call works just as well.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Deep's Inc — Ghostwriting</span>
+      <span>Est. 2026</span>
+    </div>
+  </footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
