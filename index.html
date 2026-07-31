@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep's Inc. | Executive Narrative Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card-bg: #14171d;
+      --accent: #e2e8f0;
+      --text: #94a3b8;
+      --text-white: #f8fafc;
+      --highlight: #38bdf8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      color: var(--text-white);
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: var(--text-white);
+      color: var(--bg);
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 5%;
+      background: linear-gradient(180deg, rgba(11, 13, 16, 0.4) 0%, rgba(11, 13, 16, 1) 100%), 
+                  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Grid Layout for Pros & Allegations */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Visual Split Section */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin: 4rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .split-section { grid-template-columns: 1fr; }
+    }
+
+    .split-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Process Section */
+    .process-step {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      background: var(--card-bg);
+      border: 1px solid var(--highlight);
+      color: var(--highlight);
+      font-weight: 700;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* CTA / Contact Section */
+    .contact-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4rem 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 450px;
+      margin: 2rem auto 0;
+    }
+
+    .contact-form input, .contact-form textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      color: var(--text-white);
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 5%;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="brand">DEEP'S INC.</div>
+    <a href="#engagement" class="btn">Initiate Conversation</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="serif">Stop reciting scripts.<br><em>Start building narrative capital.</em></h1>
+      <p>We help founders and executive leaders convert unscripted lived experience into unshakeable market authority.</p>
+      <a href="#engagement" class="btn">Book a Discovery Session</a>
+    </div>
+  </div>
+
+  <!-- Perspective Section (Pros vs Allegations) -->
+  <section>
+    <h2 class="section-title serif">The Reality of Executive Voice</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3 style="color: #f43f5e;">The Allegation</h3>
+        <p><em>"Ghostwriting is inauthentic—it distorts a leader's real perspective."</em></p>
+        <p style="margin-top: 1rem;">Most executive writing fails because it relies on generic templates, superficial buzzwords, and PR-heavy corporate speak. It creates noise without authority.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: #10b981;">The Solution</h3>
+        <p><strong>Narrative Architecture</strong></p>
+        <p style="margin-top: 1rem;">We don't manufacture fake posts. We extract your deep analytical models, real setbacks, and strategic insights through structured dialogue—giving raw voice a sharp, authoritative form.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Break 1: Notebooks/Deep Work -->
+  <section class="split-section">
+    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" alt="Notebook and strategic work" class="split-image">
+    <div>
+      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Unearthing the Core Idea</h2>
+      <p style="margin-bottom: 1rem;">True authority isn't found in polish; it's found in perspective. The smartest leaders are often poor storytellers because they over-prepare or stay hidden behind institutional badges.</p>
+      <p>We strip away corporate jargon to reveal the underlying philosophy driving your work.</p>
+    </div>
+  </section>
+
+  <!-- Visual Break 2: People/Collaborative Conversation -->
+  <section class="split-section" style="direction: rtl;">
+    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Executive consultation" class="split-image" style="direction: ltr;">
+    <div style="direction: ltr;">
+      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Minimal Friction, Maximum Impact</h2>
+      <p style="margin-bottom: 1rem;">Your time belongs to leading your enterprise, not staring at a blank document trying to write social posts.</p>
+      <p>Our extraction system requires less than 2 hours of your time per month to build a continuous stream of high-converting narrative capital.</p>
+    </div>
+  </section>
+
+  <!-- Engagement Process -->
+  <section id="engagement">
+    <h2 class="section-title serif">The Engagement Arc</h2>
+    
+    <div style="max-width: 700px; margin: 0 auto;">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <div>
+          <h3>The 20-Minute Discovery Call</h3>
+          <p>A brief, focused discussion to evaluate your narrative goals, identify your target audience, and determine strategic alignment.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <div>
+          <h3>The 90-Minute Strategic Extraction Session</h3>
+          <p>An uninterrupted, deep-dive interview where we pull out your lived experiences, industry mental models, and counter-intuitive insights.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <div>
+          <h3>Narrative Deployment</h3>
+          <p>We convert the raw extraction session into high-impact essays, strategic posts, and executive updates designed to establish quiet authority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Break 3: Focused Writing / Craft -->
+  <section class="split-section">
+    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Focused writing and drafting" class="split-image">
+    <div>
+      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Built for Thinkers</h2>
+      <p>Whether you're pivoting an enterprise, launching a new thesis, or defining an industry narrative—we ensure your voice commands respect across every platform.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section>
+    <div class="contact-container">
+      <h2 class="serif" style="font-size: 2.2rem; margin-bottom: 1rem;">Ready to Architect Your Narrative?</h2>
+      <p>Book your initial 20-minute discovery call to get started.</p>
+
+      <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Work Email" required>
+        <textarea name="message" rows="4" placeholder="Briefly describe your current focus or narrative goal..." required></textarea>
+        <button type="submit" class="btn" style="border: none; cursor: pointer; width: 100%;">Schedule 20-Min Call</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Deep's Inc. — Executive Narrative Architecture. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
