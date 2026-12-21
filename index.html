@@ -1,354 +1,438 @@
+<html>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deep's Inc. | Executive Narrative Architecture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Singh — Writer, Narrative Specialist | dpaksngh.in</title>
+  <meta name="description" content="The writing desk of Deepak Singh. Books in progress (Iha, UnSunk), essays, newsletters (Tides of Turbulence & Refound), and IntiGritty executive narrative practice." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI & Search Engine Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Deepak Singh",
+        "url": "https://dpaksngh.in",
+        "jobTitle": "Narrative Specialist & Executive Writer",
+        "sameAs": [
+          "https://www.youthkiawaaz.com/author/dpak-sngh",
+          "https://substack.com/@dpaksngh",
+          "https://www.linkedin.com/in/dpaksngh"
+        ]
+      },
+      {
+        "@type": "Book",
+        "name": "Iha",
+        "author": { "@type": "Person", "name": "Deepak Singh" },
+        "genre": "Literary Mystery / Domestic Noir",
+        "description": "A literary mystery focused not on what happened in the dark, but on what was quietly happening all along—exploring memory, perception, absence, and the invisible distance between lives lived side by side."
+      },
+      {
+        "@type": "Book",
+        "name": "UnSunk",
+        "author": { "@type": "Person", "name": "Deepak Singh" },
+        "genre": "Philosophical Non-Fiction",
+        "description": "A philosophical perspective on the better side of dying out—uncovering the fundamentals of perspective building and offering a framework to unlearn erratic patterns."
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F6F1E7',
+            paper: '#FFFDF8',
+            stoneSurface: '#ECE5D8',
+            ink: '#1C1917',
+            slateText: '#44403C',
+            mutedText: '#78716C',
+            hairline: '#D6CFC2',
+            vermilion: '#2F5D50',
+            vermilionDark: '#23473D',
+            vermilionTint: '#E9F0ED',
+          },
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Source Sans 3"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0b0d10;
-      --card-bg: #14171d;
-      --accent: #e2e8f0;
-      --text: #94a3b8;
-      --text-white: #f8fafc;
-      --highlight: #38bdf8;
-      --border: rgba(255, 255, 255, 0.08);
+    .architectural-grid {
+      background-image: linear-gradient(to right, rgba(228, 228, 231, 0.45) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(228, 228, 231, 0.45) 1px, transparent 1px);
+      background-size: 72px 72px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, .brand {
-      color: var(--text-white);
-    }
-
-    .serif {
-      font-family: 'Playfair Display', serif;
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 5%;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 1.1rem;
-    }
-
-    .btn {
-      background: var(--text-white);
-      color: var(--bg);
-      padding: 0.75rem 1.5rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-      transform: translateY(-2px);
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 5%;
-      background: linear-gradient(180deg, rgba(11, 13, 16, 0.4) 0%, rgba(11, 13, 16, 1) 100%), 
-                  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      text-align: center;
-    }
-
-    .hero-content {
-      max-width: 800px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-      font-weight: 600;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: #cbd5e1;
-      margin-bottom: 2rem;
-    }
-
-    /* Section Styling */
-    section {
-      padding: 5rem 5%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2.2rem;
-      margin-bottom: 3rem;
-    }
-
-    /* Grid Layout for Pros & Allegations */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-bottom: 4rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      padding: 2.5rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Visual Split Section */
-    .split-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      margin: 4rem 0;
-    }
-
-    @media (max-width: 768px) {
-      .split-section { grid-template-columns: 1fr; }
-    }
-
-    .split-image {
-      width: 100%;
-      height: 400px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    /* Process Section */
-    .process-step {
-      display: flex;
-      gap: 2rem;
-      margin-bottom: 2rem;
-      align-items: flex-start;
-    }
-
-    .step-number {
-      background: var(--card-bg);
-      border: 1px solid var(--highlight);
-      color: var(--highlight);
-      font-weight: 700;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* CTA / Contact Section */
-    .contact-container {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4rem 2rem;
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-width: 450px;
-      margin: 2rem auto 0;
-    }
-
-    .contact-form input, .contact-form textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 1rem;
-      color: var(--text-white);
-      border-radius: 4px;
-      font-family: inherit;
-    }
-
-    footer {
-      text-align: center;
-      padding: 3rem 5%;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+    .glass-header {
+      background: rgba(250, 249, 246, 0.9);
+      backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body>
+<body class="bg-alabaster text-ink font-sans antialiased selection:bg-vermilion selection:text-white">
 
-  <!-- Navigation -->
-  <nav>
-    <div class="brand">DEEP'S INC.</div>
-    <a href="#engagement" class="btn">Initiate Conversation</a>
-  </nav>
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-header border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-baseline gap-2.5">
+        <span class="font-serif text-2xl font-medium tracking-tight text-ink">Deepak Singh</span>
+        <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-mutedText border-l border-hairline pl-2.5">
+          dpaksngh.in
+        </span>
+      </a>
 
-  <!-- Hero Section -->
-  <div class="hero">
-    <div class="hero-content">
-      <h1 class="serif">Stop reciting scripts.<br><em>Start building narrative capital.</em></h1>
-      <p>We help founders and executive leaders convert unscripted lived experience into unshakeable market authority.</p>
-      <a href="#engagement" class="btn">Book a Discovery Session</a>
+      <nav class="hidden md:flex items-center gap-7 text-[13.5px] font-medium text-slateText">
+        <a href="#books" class="hover:text-ink transition-colors">Books</a>
+        <a href="#desks" class="hover:text-ink transition-colors">Writing Desks</a>
+        <a href="#latest-essays" class="hover:text-ink transition-colors">Latest Essays</a>
+        <a href="#course" class="hover:text-ink transition-colors">Email Course</a>
+        <a href="intigritty.html" class="text-vermilion font-semibold hover:text-vermilionDark transition-colors">IntiGritty &rarr;</a>
+      </nav>
+
+      <a href="intigritty.html" class="px-4 py-2 rounded-lg bg-ink text-white font-medium text-xs tracking-wide hover:bg-vermilion transition-colors">
+        Work With Me
+      </a>
     </div>
-  </div>
+  </header>
 
-  <!-- Perspective Section (Pros vs Allegations) -->
-  <section>
-    <h2 class="section-title serif">The Reality of Executive Voice</h2>
-    
-    <div class="grid">
-      <div class="card">
-        <h3 style="color: #f43f5e;">The Allegation</h3>
-        <p><em>"Ghostwriting is inauthentic—it distorts a leader's real perspective."</em></p>
-        <p style="margin-top: 1rem;">Most executive writing fails because it relies on generic templates, superficial buzzwords, and PR-heavy corporate speak. It creates noise without authority.</p>
-      </div>
-
-      <div class="card">
-        <h3 style="color: #10b981;">The Solution</h3>
-        <p><strong>Narrative Architecture</strong></p>
-        <p style="margin-top: 1rem;">We don't manufacture fake posts. We extract your deep analytical models, real setbacks, and strategic insights through structured dialogue—giving raw voice a sharp, authoritative form.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visual Break 1: Notebooks/Deep Work -->
-  <section class="split-section">
-    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" alt="Notebook and strategic work" class="split-image">
-    <div>
-      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Unearthing the Core Idea</h2>
-      <p style="margin-bottom: 1rem;">True authority isn't found in polish; it's found in perspective. The smartest leaders are often poor storytellers because they over-prepare or stay hidden behind institutional badges.</p>
-      <p>We strip away corporate jargon to reveal the underlying philosophy driving your work.</p>
-    </div>
-  </section>
-
-  <!-- Visual Break 2: People/Collaborative Conversation -->
-  <section class="split-section" style="direction: rtl;">
-    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Executive consultation" class="split-image" style="direction: ltr;">
-    <div style="direction: ltr;">
-      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Minimal Friction, Maximum Impact</h2>
-      <p style="margin-bottom: 1rem;">Your time belongs to leading your enterprise, not staring at a blank document trying to write social posts.</p>
-      <p>Our extraction system requires less than 2 hours of your time per month to build a continuous stream of high-converting narrative capital.</p>
-    </div>
-  </section>
-
-  <!-- Engagement Process -->
-  <section id="engagement">
-    <h2 class="section-title serif">The Engagement Arc</h2>
-    
-    <div style="max-width: 700px; margin: 0 auto;">
-      <div class="process-step">
-        <div class="step-number">01</div>
-        <div>
-          <h3>The 20-Minute Discovery Call</h3>
-          <p>A brief, focused discussion to evaluate your narrative goals, identify your target audience, and determine strategic alignment.</p>
-        </div>
-      </div>
-
-      <div class="process-step">
-        <div class="step-number">02</div>
-        <div>
-          <h3>The 90-Minute Strategic Extraction Session</h3>
-          <p>An uninterrupted, deep-dive interview where we pull out your lived experiences, industry mental models, and counter-intuitive insights.</p>
-        </div>
-      </div>
-
-      <div class="process-step">
-        <div class="step-number">03</div>
-        <div>
-          <h3>Narrative Deployment</h3>
-          <p>We convert the raw extraction session into high-impact essays, strategic posts, and executive updates designed to establish quiet authority.</p>
+  <!-- ==================== HERO ==================== -->
+  <section id="top" class="architectural-grid border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-vermilion font-semibold mb-5">
+          Personal Archive &amp; Writing Desk
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-medium text-ink leading-[1.08] tracking-[-0.02em]">
+          Essays, books in progress, and narrative strategy—built on <span class="italic text-vermilion font-normal">observation and first principles.</span>
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-slateText leading-relaxed max-w-2xl">
+          I write about perspective, silence, institutional friction, and strategic clarity. This is the central hub for my active manuscripts, independent essays, and ongoing columns.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#books" class="px-6 py-3.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-vermilion transition-colors">
+            Explore Books
+          </a>
+          <a href="#latest-essays" class="px-6 py-3.5 rounded-lg border border-hairline bg-paper text-ink text-sm font-medium hover:border-ink transition-colors">
+            Read Latest Essays
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Visual Break 3: Focused Writing / Craft -->
-  <section class="split-section">
-    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Focused writing and drafting" class="split-image">
-    <div>
-      <h2 class="serif" style="font-size: 2rem; margin-bottom: 1.5rem;">Built for Thinkers</h2>
-      <p>Whether you're pivoting an enterprise, launching a new thesis, or defining an industry narrative—we ensure your voice commands respect across every platform.</p>
+  <!-- ==================== BOOKS IN PROGRESS ==================== -->
+  <section id="books" class="py-20 sm:py-24 border-b border-hairline bg-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-12">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">
+          Manuscripts
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink">Books in Progress</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Book 1: Iha -->
+        <article class="rounded-2xl border border-hairline bg-alabaster p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">Literary Mystery / Domestic Noir</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-paper border border-hairline text-mutedText">In Progress</span>
+            </div>
+            <h3 class="font-serif text-3xl text-ink font-medium mb-4">Iha</h3>
+            <div class="space-y-4 text-sm text-slateText leading-relaxed">
+              <p>
+                We often mistake the moment a silence becomes undeniable for the beginning of a story. When a door finally stops opening, people rush to reconstruct the final night—searching for a single fracture, a sudden collapse, an event sharp enough to explain everything that came before it.
+              </p>
+              <p>
+                <em>Iha</em> is a literary mystery built on the opposite premise. It is less interested in what happened in the dark than in what was quietly happening all along.
+              </p>
+              <p>
+                Most marriages, homes, and ordinary lives carry an unexamined architecture beneath the surface: unspoken wishes deferred until tomorrow, small compromises that harden into walls, routines left half-finished, and private inner worlds that even the person sharing the same roof never fully meets.
+              </p>
+              <p>
+                By stripping away the noise of easy explanations and conventional thriller tropes, the novel invites the reader to slow down and pay attention to absence, observation, and the weight of ordinary spaces. At its core, <em>Iha</em> is an inquiry into memory, perception, and the uncomfortable truth that we rarely know the entirety of the people we believe we love.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-mutedText">Fiction &middot; First Draft Underway</span>
+          </div>
+        </article>
+
+        <!-- Book 2: UnSunk -->
+        <article class="rounded-2xl border border-hairline bg-alabaster p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">Philosophical Non-Fiction</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-paper border border-hairline text-mutedText">In Progress</span>
+            </div>
+            <h3 class="font-serif text-3xl text-ink font-medium mb-4">UnSunk</h3>
+            <div class="space-y-4 text-sm text-slateText leading-relaxed">
+              <p>
+                <em>UnSunk</em> is a philosophical perspective on the better side of dying out. We witness daily deaths—of dreams, habits, personas, trust, faith—and, unfathomably, get swayed by the headwinds of it.
+              </p>
+              <p>
+                Almost invariably, the tailwinds are ignored. Factors including uninformed parenting, prejudiced socialisation, and willpower ceilings turn our points of view into a sea of missed opportunities. Objective thinking bears the brunt as emotional subjectivity overshadows logical pitfalls.
+              </p>
+              <p>
+                A collection of stories and thoughts aimed at uncovering the fundamentals of perspective building, <em>UnSunk</em> includes a practical framework to help unlearn erratic patterns embedded in old skins—and build an objective pathway accountable only to tomorrow's self.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-mutedText">Non-Fiction &middot; Framework &amp; Essays</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section>
-    <div class="contact-container">
-      <h2 class="serif" style="font-size: 2.2rem; margin-bottom: 1rem;">Ready to Architect Your Narrative?</h2>
-      <p>Book your initial 20-minute discovery call to get started.</p>
+  <!-- ==================== WRITING DESKS & NEWSLETTERS ==================== -->
+  <section id="desks" class="py-20 sm:py-24 border-b border-hairline bg-alabaster">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">
+            Active Columns &amp; Newsletters
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink">Where I Publish</h2>
+        </div>
+        <p class="text-sm text-slateText max-w-md leading-relaxed">
+          Long-form civic analysis, first-principles essays, and serialized LinkedIn newsletters across four publishing desks.
+        </p>
+      </div>
 
-      <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Work Email" required>
-        <textarea name="message" rows="4" placeholder="Briefly describe your current focus or narrative goal..." required></textarea>
-        <button type="submit" class="btn" style="border: none; cursor: pointer; width: 100%;">Schedule 20-Min Call</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. Youth Ki Awaaz -->
+        <a href="https://www.youthkiawaaz.com/author/dpak-sngh" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-hairline bg-paper p-6 hover:border-vermilion transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">Youth Ki Awaaz</span>
+              <span class="text-mutedText group-hover:text-vermilion transition-colors">&nearr;</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink font-medium mb-2">Author Column</h3>
+            <p class="text-sm text-slateText leading-relaxed">
+              Long-form commentary on political economy, governance incentives, and ground-level institutional realities.
+            </p>
+          </div>
+          <span class="mt-6 font-mono text-xs text-ink group-hover:text-vermilion underline underline-offset-4">
+            Read on YKA &rarr;
+          </span>
+        </a>
+
+        <!-- 2. Substack -->
+        <a href="https://substack.com/@dpaksngh" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-hairline bg-paper p-6 hover:border-vermilion transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">Substack</span>
+              <span class="text-mutedText group-hover:text-vermilion transition-colors">&nearr;</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink font-medium mb-2">@dpaksngh</h3>
+            <p class="text-sm text-slateText leading-relaxed">
+              First-principles essays on strategic decision-making, quitting vs. blind grit, culture, and language.
+            </p>
+          </div>
+          <span class="mt-6 font-mono text-xs text-ink group-hover:text-vermilion underline underline-offset-4">
+            Read on Substack &rarr;
+          </span>
+        </a>
+
+        <!-- 3. Tides of Turbulence (LinkedIn Newsletter) -->
+        <a href="https://www.linkedin.com/in/dpaksngh" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-vermilion/40 bg-vermilionTint/35 p-6 hover:border-vermilion transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">LinkedIn Newsletter</span>
+              <span class="text-vermilion">&nearr;</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink font-medium mb-2">Tides of Turbulence</h3>
+            <p class="text-sm text-slateText leading-relaxed">
+              A serialized executive newsletter examining institutional friction, uncertainty, and strategic clarity.
+            </p>
+          </div>
+          <span class="mt-6 font-mono text-xs text-vermilion font-medium underline underline-offset-4">
+            Read on LinkedIn &rarr;
+          </span>
+        </a>
+
+        <!-- 4. Refound (LinkedIn Newsletter) -->
+        <a href="https://www.linkedin.com/in/dpaksngh" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-vermilion/40 bg-vermilionTint/35 p-6 hover:border-vermilion transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-vermilion font-semibold">LinkedIn Newsletter</span>
+              <span class="text-vermilion">&nearr;</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink font-medium mb-2">Refound</h3>
+            <p class="text-sm text-slateText leading-relaxed">
+              Dispatches on perspective building, unlearning inherited assumptions, and starting over with objectivity.
+            </p>
+          </div>
+          <span class="mt-6 font-mono text-xs text-vermilion font-medium underline underline-offset-4">
+            Read on LinkedIn &rarr;
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LATEST ESSAYS (AUTO-PULLED FROM SUBSTACK) ==================== -->
+  <section id="latest-essays" class="py-20 sm:py-24 border-b border-hairline bg-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">
+            Weekly Dispatches &middot; Auto-Synced from Substack
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink">Latest Essays</h2>
+        </div>
+        <a href="https://substack.com/@dpaksngh" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-vermilion font-semibold hover:text-vermilionDark underline underline-offset-4">
+          All Essays on Substack &nearr;
+        </a>
+      </div>
+
+      <div id="essaysGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Fallback shown only if Substack feed hasn't loaded yet -->
+        <a href="https://substack.com/@dpaksngh" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-hairline bg-alabaster p-7 hover:border-vermilion transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-mutedText">Substack Dispatch</span>
+              <span class="text-mutedText group-hover:text-vermilion transition-colors">&nearr;</span>
+            </div>
+            <h3 class="font-serif text-2xl text-ink font-medium mb-3 leading-snug group-hover:text-vermilion transition-colors">Read the Latest Essays</h3>
+            <p class="text-sm text-slateText leading-relaxed">New dispatches published on Substack automatically appear here as soon as they go live.</p>
+          </div>
+          <span class="mt-6 font-mono text-xs text-ink group-hover:text-vermilion underline underline-offset-4">
+            Open Substack &rarr;
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EMAIL COURSE OPT-IN ==================== -->
+  <section id="course" class="py-20 sm:py-24 border-b border-hairline bg-alabaster">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-vermilion font-semibold mb-3">
+        Free Email Course
+      </p>
+      <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink">
+        Strategic Quitting vs. Blind Grit
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-slateText leading-relaxed">
+        A short, distraction-free series on recognizing sunk-cost traps, walking away at peak leverage, and rebuilding with objectivity.
+      </p>
+
+      <form onsubmit="handleCourseSignup(event)" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <input id="courseEmail" type="email" required placeholder="your@email.com" class="flex-1 rounded-xl border border-hairline bg-paper px-4 py-3.5 text-sm text-ink focus:border-vermilion focus:outline-none" />
+        <button type="submit" class="px-6 py-3.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-vermilion transition-colors">
+          Send First Dispatch
+        </button>
       </form>
+      <p id="courseMsg" class="hidden mt-4 font-mono text-xs text-vermilion font-medium">
+        You're on the list. The first dispatch arrives shortly.
+      </p>
     </div>
   </section>
-<!-- Ghostwriting Proposal Card -->
-<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #fafbfd; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; max-width: 680px; margin: 20px auto; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
-  <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px;">
-    <div>
-      <h3 style="margin: 0; color: #0f172a; font-size: 20px; font-weight: 700;">Executive Thought Leadership Proposal</h3>
-      <p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">Ghostwriting & Digital Ecosystem Services • Deepak Kumar</p>
+
+  <!-- ==================== INTIGRITTY BRIDGE ==================== -->
+  <section class="py-16 sm:py-20 bg-stoneSurface/70 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-vermilion font-semibold">
+          Advisory &amp; Ghostwriting Practice
+        </span>
+        <h2 class="font-serif text-3xl text-ink font-medium mt-1">
+          Looking for IntiGritty?
+        </h2>
+        <p class="mt-2 text-sm text-slateText leading-relaxed">
+          Built from <strong>Integrity</strong> (structural correspondence &amp; truth), <strong>Nitty-Gritty</strong> (granular extraction of operational mechanics), and <strong>Grit</strong> (compounding publishing cadence)—IntiGritty is my executive narrative practice turning lived judgment into primary-source prose.
+        </p>
+      </div>
+      <a href="intigritty.html" class="px-7 py-4 rounded-xl bg-vermilion text-white text-sm font-semibold hover:bg-vermilionDark transition-colors shrink-0">
+        Visit dpaksngh.in/intigritty &rarr;
+      </a>
     </div>
-    <span style="background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Official Document</span>
-  </div>
+  </section>
 
-  <p style="color: #334155; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
-    Explore our complete rate card, retainer tiers, standalone services, and 4-step executive workflow.
-  </p>
-
-  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-    <a href="Ghostwriting_Proposal_Deepak_Kumar.pdf" target="_blank" style="background: #0f172a; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">
-      📄 Download PDF Proposal
-    </a>
-    <a href="Ghostwriting_Proposal_Deepak_Kumar.html" target="_blank" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">
-      🌐 View Full Page
-    </a>
-  </div>
-</div>
-  <!-- Footer -->
-  <footer>
-    <p>© Deep's Inc. — Executive Narrative Architecture. All rights reserved.</p>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 bg-alabaster">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-mutedText font-mono">
+      <p>&copy; 2026 Deepak Singh &middot; dpaksngh.in</p>
+      <div class="flex flex-wrap gap-5">
+        <a href="https://www.youthkiawaaz.com/author/dpak-sngh" target="_blank" class="hover:text-vermilion">Youth Ki Awaaz</a>
+        <a href="https://substack.com/@dpaksngh" target="_blank" class="hover:text-vermilion">Substack</a>
+        <a href="https://www.linkedin.com/in/dpaksngh" target="_blank" class="hover:text-vermilion">LinkedIn</a>
+        <a href="intigritty.html" class="hover:text-vermilion">IntiGritty</a>
+      </div>
+    </div>
   </footer>
 
+  <script>
+    function handleCourseSignup(e) {
+      e.preventDefault();
+      document.getElementById('courseMsg').classList.remove('hidden');
+      document.getElementById('courseEmail').value = '';
+    }
+
+    // Automatically pulls latest 3 essays from Substack RSS feed
+    async function loadSubstackFeed() {
+      const grid = document.getElementById('essaysGrid');
+      if (!grid) return;
+
+      const rssUrl = encodeURIComponent('https://dpaksngh.substack.com/feed');
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) return;
+
+        const posts = data.items.slice(0, 3);
+        grid.innerHTML = posts.map((post) => {
+          const date = post.pubDate
+            ? new Date(post.pubDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+            : 'Substack Essay';
+          const cleanExcerpt = (post.description || '')
+            .replace(/<[^>]+>/g, '')
+            .trim()
+            .slice(0, 140);
+
+          return `
+            <a href="${post.link}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-hairline bg-alabaster p-7 hover:border-vermilion transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-mutedText">${date}</span>
+                  <span class="text-mutedText group-hover:text-vermilion transition-colors">&nearr;</span>
+                </div>
+                <h3 class="font-serif text-2xl text-ink font-medium mb-3 leading-snug group-hover:text-vermilion transition-colors">${post.title}</h3>
+                <p class="text-sm text-slateText leading-relaxed">${cleanExcerpt}${cleanExcerpt.length >= 140 ? '…' : ''}</p>
+              </div>
+              <span class="mt-6 font-mono text-xs text-ink group-hover:text-vermilion underline underline-offset-4">
+                Read on Substack &rarr;
+              </span>
+            </a>
+          `;
+        }).join('');
+      } catch (err) {
+        // Silent fallback so the page always looks complete
+      }
+    }
+
+    loadSubstackFeed();
+  </script>
 </body>
 </html>
